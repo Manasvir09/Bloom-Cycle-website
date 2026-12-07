@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none" role="img" aria-label="Sketched drawing of Head-to-Knee Forward Bend (Janu Sirsasana) for periods irregularity">
+  <!-- Mat baseline -->
+  <path d="M40 184 Q160 182 280 185" stroke="#887176" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.65"/>
+  <path d="M52 188 Q160 186 268 189" stroke="#887176" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.35"/>
+
+  <!-- Gentle pelvic & spine fold arc -->
+  <path d="M104 110 C134 88 176 88 206 112" stroke="#700736" stroke-width="1.2" stroke-dasharray="3 4" stroke-opacity="0.5"/>
+
+  <!-- Garment wash -->
+  <path d="M96 144 C118 112 154 106 184 122 C188 138 170 154 142 158 C118 162 98 158 92 152 Z" fill="#F9DBE1" fill-opacity="0.45"/>
+
+  <!-- Bent opposite knee resting flat toward side -->
+  <path d="M98 158 C78 160 66 168 70 176 C76 181 108 180 144 176" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Extended straight leg -->
+  <path d="M96 144 C88 156 90 172 102 177 L244 177" stroke="#24181D" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M132 158 L244 166" stroke="#24181D" stroke-width="2.1" stroke-linecap="round"/>
+
+  <!-- Flexed foot -->
+  <path d="M244 177 L248 149 C248 143 254 143 254 151 L252 177" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Torso folding over extended leg -->
+  <path d="M96 144 C112 112 150 102 186 122 C194 126 200 132 204 138" stroke="#24181D" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Head -->
+  <ellipse cx="212" cy="136" rx="11.5" ry="12.5" transform="rotate(24 212 136)" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="204" cy="122" r="4.8" stroke="#24181D" stroke-width="1.7"/>
+
+  <!-- Arms reaching gently to foot/ankle -->
+  <path d="M174 122 C196 140 220 152 244 156" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+</svg>

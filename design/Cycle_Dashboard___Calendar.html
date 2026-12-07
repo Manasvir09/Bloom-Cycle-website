@@ -1,0 +1,772 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cycle Dashboard &amp; Calendar — BloomCycle</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0d1bfe9997c3db4b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#700736',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#8F244D',
+        'on-primary-container': '#FFD9E1',
+        'secondary': '#844E5F',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFD9E2',
+        'on-secondary-container': '#4F2131',
+        'tertiary': '#004112',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#C7FFC3',
+        'on-tertiary-container': '#00390F',
+        'error': '#B02D30',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD7',
+        'on-error-container': '#8E111B',
+        'blood-red': '#B02D30',
+        'on-blood-red': '#FFFFFF',
+        'blood-red-container': '#FFDAD7',
+        'on-blood-red-container': '#410005',
+        'background': '#FFF8F8',
+        'on-background': '#24181D',
+        'surface': '#FFF8F8',
+        'surface-dim': '#E9D5DC',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFF0F4',
+        'surface-container': '#FEE8EF',
+        'surface-container-high': '#F8E3EA',
+        'surface-container-highest': '#F2DDE4',
+        'on-surface': '#24181D',
+        'surface-variant': '#F9DBE1',
+        'on-surface-variant': '#554246',
+        'outline': '#887176',
+        'outline-variant': '#DBC0C5',
+        'inverse-surface': '#3A2D32',
+        'inverse-on-surface': '#FFECF2',
+        'inverse-primary': '#FFB1C5',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant"', 'sans-serif'],
+        'headline': ['"Cormorant"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row bg-surface">
+
+    <!-- Slim Left Navigation Rail -->
+    <aside class="w-full lg:w-[236px] lg:min-h-screen shrink-0 bg-surface-container-low border-b lg:border-b-0 lg:border-r border-outline-variant p-gutter-lg flex flex-row lg:flex-col justify-between gap-gutter-lg">
+      <div class="flex flex-row lg:flex-col items-center lg:items-stretch gap-gutter-lg w-full min-w-0">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">spa</span>
+          </div>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface min-w-0">BloomCycle</span>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary navigation" class="hidden lg:flex flex-col gap-gutter-xs mt-gutter-md">
+          <button type="button" data-nav="calendar" class="nav-item flex items-center gap-gutter-sm rounded-full bg-secondary-container text-on-secondary-container px-gutter-md py-gutter-sm font-label text-label-lg text-left transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">Cycle calendar</span>
+          </button>
+          <button type="button" data-nav="quiz" class="nav-item flex items-center gap-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container px-gutter-md py-gutter-sm font-label text-label-lg text-left transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">health_and_safety</span>
+            <span data-design-text-token="label-lg">PCOS check</span>
+          </button>
+          <button type="button" data-nav="vaginal" class="nav-item flex items-center gap-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container px-gutter-md py-gutter-sm font-label text-label-lg text-left transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">favorite</span>
+            <span data-design-text-token="label-lg">Vaginal health</span>
+          </button>
+          <button type="button" data-nav="history" class="nav-item flex items-center gap-gutter-sm rounded-full text-on-surface-variant hover:bg-surface-container px-gutter-md py-gutter-sm font-label text-label-lg text-left transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">timeline</span>
+            <span data-design-text-token="label-lg">Cycle history</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Coming-of-Age Gentle Tip -->
+      <div class="hidden lg:flex flex-col gap-gutter-xs rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-md">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Body literacy note</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          Cycles between 21 and 35 days are common as your rhythm settles.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 p-gutter-lg lg:p-page-margin max-w-[1200px] mx-auto w-full flex flex-col gap-gutter-lg">
+
+      <!-- Top Header -->
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+              Good morning, Maya
+            </h1>
+            <!-- COMPONENT: badge-status -->
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-secondary-container text-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-sm">
+              <span data-design-text-token="label-sm" id="header-phase-label">Day 12 • Follicular phase</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-balance">
+            Friday, Nov 27 • 29-day average cycle
+          </p>
+        </div>
+
+        <!-- COMPONENT: button-with-icon -->
+        <button id="quick-log-today-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary shrink-0 self-start sm:self-auto">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">water_drop</span>
+          <span data-design-text-token="label-lg">Log today&#39;s flow</span>
+        </button>
+      </header>
+
+      <!-- Two-Column Content Grid: Center Calendar + Right Quiz & Log -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Center Column (7 cols): Prediction Card + Interactive Calendar -->
+        <section class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+          <!-- Next Month Prediction Card -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Next month prediction</span>
+                <h2 data-design-text-token="title-lg" id="prediction-headline" class="font-title text-title-lg text-on-surface text-balance">
+                  Next period: Dec 14 – Dec 18
+                </h2>
+              </div>
+              <div class="inline-flex items-center gap-gutter-xs rounded-full bg-blood-red-container text-on-blood-red-container px-gutter-md py-gutter-xs shrink-0 self-start sm:self-auto">
+                <span class="w-2 h-2 rounded-full bg-blood-red" aria-hidden="true"></span>
+                <span data-design-text-token="mono-md" id="days-until-badge" class="font-mono text-mono-md tabular-nums">17 days away</span>
+              </div>
+            </header>
+
+            <!-- Cycle Timeline Bar -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="w-full h-3 rounded-full bg-surface-container overflow-hidden grid grid-cols-12 gap-0.5">
+                <div class="col-span-2 bg-blood-red rounded-l-full" title="Last period (Nov 15–19)"></div>
+                <div class="col-span-3 bg-surface-variant" title="Follicular phase"></div>
+                <div class="col-span-3 bg-secondary-container" title="Fertile window (Nov 28–Dec 3)"></div>
+                <div class="col-span-3 bg-surface-container-high" title="Luteal phase"></div>
+                <div class="col-span-1 bg-blood-red opacity-60 rounded-r-full" title="Predicted next period"></div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm text-on-surface-variant">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Last period</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">Nov 15 – 19</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Fertile window</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">Nov 28 – Dec 3</span>
+                </div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Cycle length</span>
+                  <span data-design-text-token="mono-md" id="avg-cycle-length" class="font-mono text-mono-md text-on-surface tabular-nums">29 days avg</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Interactive Monthly Calendar Card -->
+          <article class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="headline-md" id="calendar-month-title" class="font-headline text-headline-md text-on-surface">
+                  November 2026
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Tap a date to log flow, discharge, or symptoms
+                </p>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <!-- COMPONENT: button-icon -->
+                <button id="prev-month-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Previous month" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+                </button>
+                <button id="next-month-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Next month" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+                </button>
+              </div>
+            </header>
+
+            <!-- Weekday Headers -->
+            <div class="grid grid-cols-7 gap-gutter-xs text-center pt-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant py-gutter-xs">Sun</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant py-gutter-xs">Mon</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant py-gutter-xs">Tue</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant py-gutter-xs">Wed</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant py-gutter-xs">Thu</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant py-gutter-xs">Fri</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant py-gutter-xs">Sat</span>
+            </div>
+
+            <!-- Calendar Days Grid (Populated via JS) -->
+            <div id="calendar-grid" class="grid grid-cols-7 gap-gutter-xs" role="grid" aria-label="Monthly cycle calendar">
+            </div>
+
+            <!-- Calendar Legend -->
+            <footer class="flex flex-wrap items-center gap-gutter-lg pt-gutter-sm border-t border-outline-variant">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-blood-red" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Logged period</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-3 h-3 rounded-full border border-dashed border-blood-red bg-blood-red-container" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Predicted period</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-3 h-3 rounded-full bg-secondary-container" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Fertile window</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-3 h-3 rounded-full border-2 border-primary" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Today / Selected</span>
+              </div>
+            </footer>
+          </article>
+
+        </section>
+
+        <!-- Right Column (5 cols): Guided PCOS/PCOD Quiz + Selected Day Log -->
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-lg">
+
+          <!-- Guided PCOS / PCOD & Vaginal Health Quiz Card -->
+          <!-- COMPONENT: card-action -->
+          <article id="pcos-quiz-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Guided symptom quiz</span>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+                  PCOS &amp; vaginal check
+                </h2>
+              </div>
+              <span data-design-text-token="mono-md" id="quiz-step-counter" class="font-mono text-mono-md text-on-surface-variant tabular-nums shrink-0">
+                1 / 5
+              </span>
+            </header>
+
+            <!-- Quiz Progress Bar -->
+            <div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+              <div id="quiz-progress-bar" class="h-full bg-primary rounded-full transition-colors duration-surface-enter" style="width: 20%;"></div>
+            </div>
+
+            <!-- Quiz Question Container -->
+            <div id="quiz-body" class="flex flex-col gap-gutter-md">
+              <p id="quiz-question-text" data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-pretty">
+                How regular are your menstrual cycles over the last 6 months?
+              </p>
+              <div id="quiz-options" class="flex flex-col gap-gutter-sm">
+                <!-- Options injected by JS -->
+              </div>
+            </div>
+
+            <!-- Quiz Result Container (Hidden until completed) -->
+            <div id="quiz-result" class="hidden flex-col gap-gutter-md">
+              <div id="quiz-result-badge-wrap" class="flex items-center gap-gutter-sm">
+                <span id="quiz-result-badge" data-design-text-token="label-sm" class="inline-flex items-center rounded-full bg-tertiary-container text-on-tertiary-container px-gutter-md py-gutter-xs font-label text-label-sm">
+                  Low PCOS indicators
+                </span>
+              </div>
+              <p id="quiz-result-summary" data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty"></p>
+              <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Vaginal &amp; cycle guidance</span>
+                <p id="quiz-vaginal-note" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty"></p>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                <button id="retake-quiz-btn" type="button" class="inline-flex items-center justify-center rounded-full bg-secondary-container text-on-secondary-container px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change hover:bg-surface-variant">
+                  <span data-design-text-token="label-lg">Retake check</span>
+                </button>
+              </footer>
+            </div>
+
+            <footer id="quiz-footer" class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+              <button id="quiz-back-btn" type="button" class="hidden inline-flex items-center justify-center rounded-full text-on-surface px-gutter-md py-gutter-xs font-label text-label-lg hover:bg-surface-container-low">
+                <span data-design-text-token="label-lg">Back</span>
+              </button>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Informational guide only</span>
+            </footer>
+          </article>
+
+          <!-- Selected Day Log Card -->
+          <article id="daily-log-card" class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Selected day log</span>
+                <h2 id="selected-date-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+                  Friday, Nov 27
+                </h2>
+              </div>
+              <span id="log-saved-pill" data-design-text-token="label-sm" class="hidden rounded-full bg-tertiary-container text-on-tertiary-container px-gutter-md py-gutter-xs font-label text-label-sm">
+                Saved
+              </span>
+            </header>
+
+            <!-- Flow Selector -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Period flow</span>
+              <div id="flow-chips" class="flex flex-wrap gap-gutter-xs">
+                <button type="button" data-flow="none" class="flow-chip inline-flex items-center gap-gutter-xs rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-surface-container-low">None</button>
+                <button type="button" data-flow="light" class="flow-chip inline-flex items-center gap-gutter-xs rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-surface-container-low">
+                  <span class="w-2 h-2 rounded-full bg-blood-red opacity-60" aria-hidden="true"></span>Light
+                </button>
+                <button type="button" data-flow="medium" class="flow-chip inline-flex items-center gap-gutter-xs rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-surface-container-low">
+                  <span class="w-2 h-2 rounded-full bg-blood-red" aria-hidden="true"></span>Medium
+                </button>
+                <button type="button" data-flow="heavy" class="flow-chip inline-flex items-center gap-gutter-xs rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-surface-container-low">
+                  <span class="w-2 h-2 rounded-full bg-blood-red" aria-hidden="true"></span>Heavy
+                </button>
+              </div>
+            </div>
+
+            <!-- Vaginal Discharge Selector -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Vaginal discharge &amp; comfort</span>
+              <div id="discharge-chips" class="flex flex-wrap gap-gutter-xs">
+                <button type="button" data-discharge="clear" class="discharge-chip inline-flex items-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-surface-container-low">Clear &amp; stretchy</button>
+                <button type="button" data-discharge="creamy" class="discharge-chip inline-flex items-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-surface-container-low">Creamy</button>
+                <button type="button" data-discharge="dry" class="discharge-chip inline-flex items-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-surface-container-low">Dry</button>
+                <button type="button" data-discharge="itch" class="discharge-chip inline-flex items-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-surface-container-low">Itching / irritation</button>
+                <button type="button" data-discharge="odor" class="discharge-chip inline-flex items-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-surface-container-low">Unusual odor</button>
+              </div>
+            </div>
+
+            <!-- Symptoms Selector -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Symptoms</span>
+              <div id="symptom-chips" class="flex flex-wrap gap-gutter-xs">
+                <button type="button" data-symptom="cramps" class="symptom-chip inline-flex items-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-surface-container-low">Mild cramps</button>
+                <button type="button" data-symptom="bloating" class="symptom-chip inline-flex items-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-surface-container-low">Bloating</button>
+                <button type="button" data-symptom="acne" class="symptom-chip inline-flex items-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-surface-container-low">Hormonal acne</button>
+                <button type="button" data-symptom="fatigue" class="symptom-chip inline-flex items-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-surface-container-low">Fatigue</button>
+              </div>
+            </div>
+          </article>
+
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      let currentYear = 2026;
+      let currentMonth = 10;
+      let selectedDateKey = '2026-11-27';
+
+      const logs = {
+        '2026-11-15': { flow: 'medium', discharge: null, symptoms: ['cramps'] },
+        '2026-11-16': { flow: 'heavy', discharge: null, symptoms: ['cramps', 'fatigue'] },
+        '2026-11-17': { flow: 'medium', discharge: null, symptoms: ['bloating'] },
+        '2026-11-18': { flow: 'light', discharge: null, symptoms: [] },
+        '2026-11-19': { flow: 'light', discharge: null, symptoms: [] },
+        '2026-11-27': { flow: 'none', discharge: 'clear', symptoms: [] }
+      };
+
+      const fertileDays = new Set([
+        '2026-11-28', '2026-11-29', '2026-11-30',
+        '2026-12-01', '2026-12-02', '2026-12-03'
+      ]);
+
+      const predictedPeriodDays = new Set([
+        '2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18'
+      ]);
+
+      const monthNames = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+      const shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const weekdayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+      function pad(n) { return n < 10 ? '0' + n : '' + n; }
+      function makeKey(y, m, d) { return `${y}-${pad(m + 1)}-${pad(d)}`; }
+
+      function renderCalendar() {
+        const grid = document.getElementById('calendar-grid');
+        const title = document.getElementById('calendar-month-title');
+        title.textContent = `${monthNames[currentMonth]} ${currentYear}`;
+        grid.innerHTML = '';
+
+        const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+        const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+        for (let i = 0; i < firstDay; i++) {
+          const empty = document.createElement('div');
+          empty.className = 'h-12';
+          grid.appendChild(empty);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const key = makeKey(currentYear, currentMonth, d);
+          const log = logs[key];
+          const isPeriod = log && log.flow && log.flow !== 'none';
+          const isPredicted = !isPeriod && predictedPeriodDays.has(key);
+          const isFertile = !isPeriod && !isPredicted && fertileDays.has(key);
+          const isToday = key === '2026-11-27';
+          const isSelected = key === selectedDateKey;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('data-date', key);
+
+          let bgClass = 'bg-surface-container-lowest hover:bg-surface-container-low text-on-surface border border-transparent';
+          if (isPeriod) {
+            bgClass = 'bg-blood-red-container text-on-blood-red-container border border-transparent';
+          } else if (isPredicted) {
+            bgClass = 'bg-surface-container-low text-on-surface border border-dashed border-blood-red';
+          } else if (isFertile) {
+            bgClass = 'bg-secondary-container text-on-secondary-container border border-transparent';
+          }
+
+          if (isSelected) {
+            bgClass += ' ring-2 ring-primary';
+          } else if (isToday) {
+            bgClass += ' ring-1 ring-primary';
+          }
+
+          btn.className = `relative h-12 rounded DEFAULT flex flex-col items-center justify-center gap-0.5 transition-colors duration-state-change ease-state-change ${bgClass}`;
+
+          const num = document.createElement('span');
+          num.className = 'font-mono text-mono-md tabular-nums';
+          num.textContent = d;
+          btn.appendChild(num);
+
+          if (isPeriod) {
+            const dot = document.createElement('span');
+            dot.className = 'w-1.5 h-1.5 rounded-full bg-blood-red';
+            btn.appendChild(dot);
+          } else if (log && (log.discharge || (log.symptoms && log.symptoms.length > 0))) {
+            const dot = document.createElement('span');
+            dot.className = 'w-1.5 h-1.5 rounded-full bg-primary';
+            btn.appendChild(dot);
+          }
+
+          btn.addEventListener('click', function () {
+            selectedDateKey = key;
+            renderCalendar();
+            renderSelectedDayLog();
+          });
+
+          grid.appendChild(btn);
+        }
+      }
+
+      function renderSelectedDayLog() {
+        const parts = selectedDateKey.split('-');
+        const dateObj = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        const title = document.getElementById('selected-date-title');
+        title.textContent = `${weekdayNames[dateObj.getDay()]}, ${shortMonths[dateObj.getMonth()]} ${dateObj.getDate()}`;
+
+        const entry = logs[selectedDateKey] || { flow: 'none', discharge: null, symptoms: [] };
+
+        document.querySelectorAll('.flow-chip').forEach(btn => {
+          const active = btn.getAttribute('data-flow') === (entry.flow || 'none');
+          btn.className = active
+            ? 'flow-chip inline-flex items-center gap-gutter-xs rounded-full border border-blood-red bg-blood-red-container text-on-blood-red-container px-gutter-md py-gutter-xs font-label text-label-sm'
+            : 'flow-chip inline-flex items-center gap-gutter-xs rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-surface-container-low';
+        });
+
+        document.querySelectorAll('.discharge-chip').forEach(btn => {
+          const active = btn.getAttribute('data-discharge') === entry.discharge;
+          btn.className = active
+            ? 'discharge-chip inline-flex items-center rounded-full border border-primary bg-secondary-container text-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-sm'
+            : 'discharge-chip inline-flex items-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-surface-container-low';
+        });
+
+        document.querySelectorAll('.symptom-chip').forEach(btn => {
+          const active = (entry.symptoms || []).includes(btn.getAttribute('data-symptom'));
+          btn.className = active
+            ? 'symptom-chip inline-flex items-center rounded-full border border-primary bg-secondary-container text-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-sm'
+            : 'symptom-chip inline-flex items-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-surface-container-low';
+        });
+      }
+
+      function flashSaved() {
+        const pill = document.getElementById('log-saved-pill');
+        pill.classList.remove('hidden');
+        setTimeout(() => pill.classList.add('hidden'), 1500);
+      }
+
+      function ensureLog(key) {
+        if (!logs[key]) logs[key] = { flow: 'none', discharge: null, symptoms: [] };
+        return logs[key];
+      }
+
+      document.querySelectorAll('.flow-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const entry = ensureLog(selectedDateKey);
+          entry.flow = btn.getAttribute('data-flow');
+          renderCalendar();
+          renderSelectedDayLog();
+          flashSaved();
+        });
+      });
+
+      document.querySelectorAll('.discharge-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const entry = ensureLog(selectedDateKey);
+          const val = btn.getAttribute('data-discharge');
+          entry.discharge = entry.discharge === val ? null : val;
+          renderCalendar();
+          renderSelectedDayLog();
+          flashSaved();
+        });
+      });
+
+      document.querySelectorAll('.symptom-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const entry = ensureLog(selectedDateKey);
+          const val = btn.getAttribute('data-symptom');
+          const idx = entry.symptoms.indexOf(val);
+          if (idx >= 0) entry.symptoms.splice(idx, 1);
+          else entry.symptoms.push(val);
+          renderCalendar();
+          renderSelectedDayLog();
+          flashSaved();
+        });
+      });
+
+      document.getElementById('prev-month-btn').addEventListener('click', () => {
+        currentMonth--;
+        if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+        renderCalendar();
+      });
+
+      document.getElementById('next-month-btn').addEventListener('click', () => {
+        currentMonth++;
+        if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+        renderCalendar();
+      });
+
+      document.getElementById('quick-log-today-btn').addEventListener('click', () => {
+        currentYear = 2026;
+        currentMonth = 10;
+        selectedDateKey = '2026-11-27';
+        renderCalendar();
+        renderSelectedDayLog();
+        document.getElementById('daily-log-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      const quizQuestions = [
+        {
+          q: 'How regular are your menstrual cycles over the last 6 months?',
+          options: [
+            { label: 'Steady every 21–35 days', score: 0, vaginalFlag: false },
+            { label: 'Often longer than 35 days or skipped', score: 2, vaginalFlag: false },
+            { label: 'Unpredictable, varying by 8+ days', score: 2, vaginalFlag: false }
+          ]
+        },
+        {
+          q: 'How would you describe your typical period flow and duration?',
+          options: [
+            { label: '3–6 days with light to moderate flow', score: 0, vaginalFlag: false },
+            { label: 'Very heavy bleeding or lasting 7+ days', score: 1, vaginalFlag: false },
+            { label: 'Very light spotting or absent periods', score: 2, vaginalFlag: false }
+          ]
+        },
+        {
+          q: 'Have you noticed persistent skin or hair changes?',
+          options: [
+            { label: 'None that stand out', score: 0, vaginalFlag: false },
+            { label: 'Recurring jawline or chin acne', score: 1, vaginalFlag: false },
+            { label: 'Excess facial/body hair or scalp thinning', score: 2, vaginalFlag: false }
+          ]
+        },
+        {
+          q: 'How has your vaginal discharge and comfort been recently?',
+          options: [
+            { label: 'Clear or creamy with no discomfort', score: 0, vaginalFlag: false },
+            { label: 'Thick white discharge with itching', score: 0, vaginalFlag: true },
+            { label: 'Grayish discharge, strong odor, or pelvic soreness', score: 0, vaginalFlag: true }
+          ]
+        },
+        {
+          q: 'Do you experience unexplained fatigue or weight shifts?',
+          options: [
+            { label: 'Energy and weight feel steady', score: 0, vaginalFlag: false },
+            { label: 'Frequent afternoon crashes or sugar cravings', score: 1, vaginalFlag: false },
+            { label: 'Sudden weight gain around the waist + fatigue', score: 2, vaginalFlag: false }
+          ]
+        }
+      ];
+
+      let quizStep = 0;
+      const quizAnswers = [];
+
+      function renderQuiz() {
+        const qObj = quizQuestions[quizStep];
+        document.getElementById('quiz-step-counter').textContent = `${quizStep + 1} / ${quizQuestions.length}`;
+        document.getElementById('quiz-progress-bar').style.width = `${((quizStep + 1) / quizQuestions.length) * 100}%`;
+        document.getElementById('quiz-question-text').textContent = qObj.q;
+
+        const optsWrap = document.getElementById('quiz-options');
+        optsWrap.innerHTML = '';
+
+        qObj.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isPicked = quizAnswers[quizStep] && quizAnswers[quizStep].idx === idx;
+          btn.className = isPicked
+            ? 'w-full text-left rounded-md border border-primary bg-secondary-container text-on-secondary-container px-gutter-md py-gutter-sm font-body text-body-md transition-colors duration-state-change'
+            : 'w-full text-left rounded-md border border-outline-variant bg-surface-container-low text-on-surface px-gutter-md py-gutter-sm font-body text-body-md hover:bg-surface-container transition-colors duration-state-change';
+          btn.textContent = opt.label;
+          btn.addEventListener('click', () => {
+            quizAnswers[quizStep] = { idx, score: opt.score, vaginalFlag: opt.vaginalFlag };
+            if (quizStep < quizQuestions.length - 1) {
+              quizStep++;
+              renderQuiz();
+            } else {
+              showQuizResult();
+            }
+          });
+          optsWrap.appendChild(btn);
+        });
+
+        const backBtn = document.getElementById('quiz-back-btn');
+        if (quizStep === 0) {
+          backBtn.classList.add('hidden');
+        } else {
+          backBtn.classList.remove('hidden');
+        }
+      }
+
+      function showQuizResult() {
+        const totalScore = quizAnswers.reduce((sum, a) => sum + (a ? a.score : 0), 0);
+        const hasVaginalFlag = quizAnswers.some(a => a && a.vaginalFlag);
+
+        document.getElementById('quiz-body').classList.add('hidden');
+        document.getElementById('quiz-footer').classList.add('hidden');
+        const resEl = document.getElementById('quiz-result');
+        resEl.classList.remove('hidden');
+        resEl.classList.add('flex');
+
+        const badge = document.getElementById('quiz-result-badge');
+        const summary = document.getElementById('quiz-result-summary');
+        const vaginalNote = document.getElementById('quiz-vaginal-note');
+
+        if (totalScore <= 2) {
+          badge.className = 'inline-flex items-center rounded-full bg-tertiary-container text-on-tertiary-container px-gutter-md py-gutter-xs font-label text-label-sm';
+          badge.textContent = 'Low PCOS / PCOD indicators';
+          summary.textContent = 'Your cycle rhythm and hormone-related signs look balanced right now. Keep logging your dates each month so predictions stay accurate.';
+        } else if (totalScore <= 5) {
+          badge.className = 'inline-flex items-center rounded-full bg-secondary-container text-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-sm';
+          badge.textContent = 'Moderate indicators — worth tracking';
+          summary.textContent = 'A few of your answers point to mild hormonal or cycle irregularity. Tracking 2–3 cycles in a row can help a doctor spot PCOD or PCOS patterns early.';
+        } else {
+          badge.className = 'inline-flex items-center rounded-full bg-blood-red-container text-on-blood-red-container px-gutter-md py-gutter-xs font-label text-label-sm';
+          badge.textContent = 'Elevated indicators — consult a gynecologist';
+          summary.textContent = 'Your responses show several common PCOS/PCOD signs (such as irregular cycles or androgen-related skin/hair changes). Sharing your logged calendar with a gynecologist is a great next step.';
+        }
+
+        vaginalNote.textContent = hasVaginalFlag
+          ? 'You noted itching, odor, or pelvic discomfort. These are often treatable yeast or bacterial imbalances (BV)—avoid scented washes and consider a quick clinic check.'
+          : 'Your vaginal discharge and comfort sound healthy. Clear, stretchy mucus around day 12–16 is a normal sign of your fertile window.';
+      }
+
+      document.getElementById('quiz-back-btn').addEventListener('click', () => {
+        if (quizStep > 0) {
+          quizStep--;
+          renderQuiz();
+        }
+      });
+
+      document.getElementById('retake-quiz-btn').addEventListener('click', () => {
+        quizStep = 0;
+        quizAnswers.length = 0;
+        document.getElementById('quiz-result').classList.add('hidden');
+        document.getElementById('quiz-result').classList.remove('flex');
+        document.getElementById('quiz-body').classList.remove('hidden');
+        document.getElementById('quiz-footer').classList.remove('hidden');
+        renderQuiz();
+      });
+
+      document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', () => {
+          const target = item.getAttribute('data-nav');
+          if (target === 'quiz' || target === 'vaginal') {
+            document.getElementById('pcos-quiz-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } else {
+            document.getElementById('calendar-month-title').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
+      });
+
+      renderCalendar();
+      renderSelectedDayLog();
+      renderQuiz();
+    })();
+  </script>
+
+
+</body></html>

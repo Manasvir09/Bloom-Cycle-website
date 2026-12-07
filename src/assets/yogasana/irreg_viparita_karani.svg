@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none" role="img" aria-label="Sketched drawing of Legs-Up-the-Wall Pose (Viparita Karani) for periods irregularity">
+  <!-- Wall vertical sketch line + mat baseline -->
+  <path d="M88 26 L88 182" stroke="#887176" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.55"/>
+  <path d="M84 44 L88 40 M84 68 L88 64 M84 92 L88 88 M84 116 L88 112 M84 140 L88 136 M84 164 L88 160" stroke="#887176" stroke-width="0.9" stroke-opacity="0.35"/>
+  <path d="M52 182 Q160 180 280 183" stroke="#887176" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.65"/>
+
+  <!-- Folded blanket under pelvis -->
+  <rect x="96" y="166" width="44" height="14" rx="4" fill="#844E5F" fill-opacity="0.1" stroke="#554246" stroke-width="1.4"/>
+
+  <!-- Venous return & calming breath flow arrows -->
+  <path d="M126 62 L126 112 M121 106 L126 113 L131 106" stroke="#700736" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M168 138 C188 128 214 128 232 138" stroke="#700736" stroke-width="1.1" stroke-dasharray="3 4" stroke-opacity="0.45"/>
+
+  <!-- Garment wash -->
+  <path d="M118 148 L208 154 L208 174 L118 172 Z" fill="#F9DBE1" fill-opacity="0.45"/>
+
+  <!-- Legs resting vertically up the wall -->
+  <path d="M98 164 L98 44" stroke="#24181D" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M116 158 L114 44" stroke="#24181D" stroke-width="2.1" stroke-linecap="round"/>
+  <!-- Relaxed feet at top -->
+  <path d="M98 44 C98 37 104 34 112 37 C116 39 116 44 114 44" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Pelvis, spine & torso resting flat on mat -->
+  <path d="M116 158 C142 156 184 156 218 160" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <path d="M138 166 C164 176 202 178 230 174" stroke="#24181D" stroke-width="2.1" stroke-linecap="round"/>
+
+  <!-- Head & bun resting softly on mat -->
+  <ellipse cx="240" cy="166" rx="12" ry="11" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="253" cy="168" r="4.8" stroke="#24181D" stroke-width="1.7"/>
+
+  <!-- Arms resting softly palms-up or gently out to sides -->
+  <path d="M206 162 C216 168 228 176 244 178" stroke="#24181D" stroke-width="1.9" stroke-linecap="round"/>
+</svg>

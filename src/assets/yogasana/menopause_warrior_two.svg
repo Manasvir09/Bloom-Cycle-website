@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none" role="img" aria-label="Sketched drawing of Warrior II Pose (Virabhadrasana II) for menopause">
+  <!-- Mat baseline -->
+  <path d="M36 186 Q160 184 284 187" stroke="#887176" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.65"/>
+  <path d="M48 190 Q160 188 272 191" stroke="#887176" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.35"/>
+
+  <!-- Center alignment line & arm-span sightline -->
+  <path d="M156 34 L156 124" stroke="#700736" stroke-width="0.9" stroke-dasharray="3 4" stroke-opacity="0.3"/>
+  <path d="M72 72 L244 72" stroke="#700736" stroke-width="1" stroke-dasharray="3 4" stroke-opacity="0.35"/>
+
+  <!-- Garment wash -->
+  <path d="M142 78 L170 78 L174 124 L138 124 Z" fill="#F9DBE1" fill-opacity="0.45"/>
+  <path d="M138 124 C118 134 94 152 84 182 L100 182 C112 158 134 142 156 134 C178 142 194 156 206 182 L220 182 C214 148 194 132 174 124 Z" fill="#844E5F" fill-opacity="0.12"/>
+
+  <!-- Head turned gently toward front hand -->
+  <ellipse cx="156" cy="52" rx="11" ry="13" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="144" cy="48" r="4.8" stroke="#24181D" stroke-width="1.7"/>
+  <path d="M161 52 Q163 54 165 52" stroke="#24181D" stroke-width="1.1" stroke-linecap="round"/>
+
+  <!-- Neck & centered upright torso -->
+  <path d="M152 65 L142 78 L140 124" stroke="#24181D" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M160 65 L170 78 L172 124" stroke="#24181D" stroke-width="2.1" stroke-linecap="round"/>
+
+  <!-- Extended horizontal arms -->
+  <path d="M142 79 L76 79 C70 79 68 75 74 74 L142 74" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <path d="M170 79 L238 79 C244 79 246 75 240 74 L170 74" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Front bent knee leg (right side) -->
+  <path d="M172 122 C196 122 214 128 218 144 L218 184" stroke="#24181D" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M164 134 C186 134 202 140 204 152 L205 184" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <path d="M205 184 L232 184 C236 184 236 180 230 179 L218 180" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Back straight strong leg (left side) -->
+  <path d="M140 122 C120 142 98 162 84 184" stroke="#24181D" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M152 132 C134 150 114 166 98 184" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <path d="M84 184 L74 184 C70 184 70 180 76 179 L98 180" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+</svg>

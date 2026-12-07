@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none" role="img" aria-label="Sketched drawing of gentle Cat-Cow Stretch during pregnancy">
+  <!-- Mat baseline -->
+  <path d="M48 182 Q160 180 272 183" stroke="#887176" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.65"/>
+  <path d="M58 186 Q160 184 262 187" stroke="#887176" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.35"/>
+
+  <!-- Subtle breath / spine motion arcs -->
+  <path d="M126 76 C148 64 176 64 198 76" stroke="#700736" stroke-width="1.2" stroke-dasharray="3 4" stroke-opacity="0.5"/>
+  <path d="M194 71 L199 77 L191 78" stroke="#700736" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.55"/>
+  <path d="M130 71 L125 77 L133 78" stroke="#700736" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.55"/>
+
+  <!-- Soft garment watercolor wash -->
+  <path d="M116 92 C142 82 180 82 204 94 C210 108 206 124 192 132 C164 140 134 134 114 118 Z" fill="#F9DBE1" fill-opacity="0.45"/>
+  <path d="M104 118 C92 132 90 156 98 175 L116 175 C115 155 118 138 126 126 Z" fill="#844E5F" fill-opacity="0.12"/>
+
+  <!-- Head & hair bun looking gently forward-down -->
+  <ellipse cx="222" cy="96" rx="12" ry="13" transform="rotate(-14 222 96)" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="212" cy="81" r="5" stroke="#24181D" stroke-width="1.7"/>
+  <path d="M225 97 Q228 99 230 97" stroke="#24181D" stroke-width="1.1" stroke-linecap="round"/>
+
+  <!-- Neck & upper back / arched gentle cat curve -->
+  <path d="M210 99 C202 96 196 92 186 89 C162 82 134 85 112 99" stroke="#24181D" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M182 93 C158 87 136 90 118 102" stroke="#24181D" stroke-width="1" stroke-linecap="round" stroke-opacity="0.45"/>
+
+  <!-- Front belly curve (pregnancy bump accommodated softly) -->
+  <path d="M196 116 C182 136 154 143 132 132 C122 127 116 121 112 115" stroke="#24181D" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M174 128 C162 134 146 134 136 128" stroke="#700736" stroke-width="1.1" stroke-linecap="round" stroke-opacity="0.45"/>
+
+  <!-- Supporting arms vertical from shoulders to palms on mat -->
+  <path d="M204 102 C207 124 209 152 210 177" stroke="#24181D" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M194 114 C197 134 198 154 199 177" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <path d="M199 177 L220 179 C223 179 224 181 221 182 L198 181" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Back thighs, knees & shins resting flat on mat -->
+  <path d="M112 99 C100 112 97 138 100 174" stroke="#24181D" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M122 122 C116 138 115 156 116 174" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <!-- Shins extending back along mat -->
+  <path d="M100 174 C98 179 102 181 108 181 L64 181 C58 181 56 177 62 175 L100 174" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <!-- Second knee slightly offset for wide-stance comfort -->
+  <path d="M116 172 C122 176 124 179 118 181" stroke="#24181D" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.7"/>
+</svg>

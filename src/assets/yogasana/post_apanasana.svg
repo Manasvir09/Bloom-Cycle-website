@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none" role="img" aria-label="Sketched drawing of Knees-to-Chest Pose (Apanasana) post pregnancy">
+  <!-- Mat baseline -->
+  <path d="M40 182 Q160 180 280 183" stroke="#887176" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.65"/>
+  <path d="M52 186 Q160 184 268 187" stroke="#887176" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.35"/>
+
+  <!-- Gentle rocking/relaxation arrows -->
+  <path d="M110 86 C126 76 146 76 160 86" stroke="#700736" stroke-width="1.2" stroke-dasharray="3 4" stroke-opacity="0.5"/>
+  <path d="M156 80 L161 86 L154 87" stroke="#700736" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+  <path d="M114 80 L109 86 L116 87" stroke="#700736" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5"/>
+
+  <!-- Garment wash -->
+  <path d="M128 148 C154 146 186 148 210 156 L208 175 L126 175 Z" fill="#F9DBE1" fill-opacity="0.45"/>
+  <path d="M98 112 C114 102 134 114 138 142 L116 154 C102 142 94 126 98 112 Z" fill="#844E5F" fill-opacity="0.12"/>
+
+  <!-- Head & bun resting softly on mat -->
+  <ellipse cx="238" cy="164" rx="12" ry="11" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="251" cy="166" r="4.8" stroke="#24181D" stroke-width="1.7"/>
+
+  <!-- Back resting flat along mat -->
+  <path d="M226 170 C200 176 146 178 106 174 C92 172 86 164 90 152" stroke="#24181D" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Soft chest/torso upper outline -->
+  <path d="M222 156 C204 148 182 148 164 150" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Knees drawn softly toward chest -->
+  <path d="M104 156 C100 132 106 106 122 102 C134 99 144 110 144 132 C144 146 142 158 136 166" stroke="#24181D" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Shins & relaxed feet -->
+  <path d="M122 102 C108 102 90 112 80 124 C76 129 80 134 86 130 C96 122 106 118 114 118" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Arms reaching gently around shins -->
+  <path d="M202 152 C184 140 162 126 144 122 C136 120 130 124 134 129" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+</svg>

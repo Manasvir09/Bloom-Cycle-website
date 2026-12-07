@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none" role="img" aria-label="Sketched drawing of Tree Pose (Vrksasana) for menopause">
+  <!-- Mat baseline -->
+  <path d="M74 190 Q160 188 246 191" stroke="#887176" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.65"/>
+  <path d="M88 194 Q160 192 232 195" stroke="#887176" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.35"/>
+
+  <!-- Balance plumb line -->
+  <path d="M160 22 L160 188" stroke="#700736" stroke-width="0.9" stroke-dasharray="3 4" stroke-opacity="0.35"/>
+  <!-- Gentle balance poise arcs -->
+  <path d="M132 52 C122 68 122 88 132 104" stroke="#700736" stroke-width="1.1" stroke-dasharray="3 4" stroke-opacity="0.4"/>
+  <path d="M188 52 C198 68 198 88 188 104" stroke="#700736" stroke-width="1.1" stroke-dasharray="3 4" stroke-opacity="0.4"/>
+
+  <!-- Garment wash -->
+  <path d="M148 70 L172 70 L174 118 L146 118 Z" fill="#F9DBE1" fill-opacity="0.45"/>
+  <path d="M146 118 L174 118 L170 186 L154 186 Z" fill="#844E5F" fill-opacity="0.12"/>
+
+  <!-- Raised prayer arms overhead (or gentle cactus) -->
+  <path d="M148 72 C140 54 146 34 158 26" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <path d="M172 72 C180 54 174 34 162 26" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <path d="M160 20 L160 32" stroke="#24181D" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Head & bun -->
+  <ellipse cx="160" cy="52" rx="10.5" ry="12" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="160" cy="37" r="4.5" stroke="#24181D" stroke-width="1.6"/>
+
+  <!-- Upright torso -->
+  <path d="M150 70 L147 118" stroke="#24181D" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M170 70 L173 118" stroke="#24181D" stroke-width="2.1" stroke-linecap="round"/>
+
+  <!-- Standing leg grounded straight -->
+  <path d="M150 118 L153 186" stroke="#24181D" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M164 128 L164 186" stroke="#24181D" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M153 186 L146 189 C144 190 148 192 164 191 L170 189" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Bent knee rotated outward, foot resting gently on inner calf/thigh -->
+  <path d="M172 118 C196 124 206 138 198 150 C190 158 176 154 165 148" stroke="#24181D" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M172 132 C186 136 190 144 180 147" stroke="#24181D" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.65"/>
+</svg>

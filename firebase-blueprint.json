@@ -1,0 +1,212 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private menstrual cycle profile and preferences owned by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the profile owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "User's preferred first name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Account email address (optional for phone sign-in).",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Verified E.164 phone number for phone sign-in.",
+          "minLength": 0,
+          "maxLength": 32
+        },
+        "ageGroup": {
+          "type": "string",
+          "description": "Self-selected age bracket.",
+          "enum": ["13-17", "18-21", "22-25", "26+"]
+        },
+        "lastPeriodStart": {
+          "type": "string",
+          "description": "Start date of last recorded period in YYYY-MM-DD format.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "cycleLength": {
+          "type": "integer",
+          "description": "Average cycle length in days (18 to 60)."
+        },
+        "cycleLengthUnknown": {
+          "type": "boolean",
+          "description": "Whether the user selected 'Not sure yet' during onboarding."
+        },
+        "periodDuration": {
+          "type": "integer",
+          "description": "Typical bleeding duration in days (2 to 14)."
+        },
+        "authProvider": {
+          "type": "string",
+          "description": "Sign-in provider used to create the profile.",
+          "enum": ["email", "google", "apple", "phone"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "email",
+        "ageGroup",
+        "lastPeriodStart",
+        "cycleLength",
+        "periodDuration",
+        "authProvider",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DayLog": {
+      "title": "DayLog",
+      "description": "Daily menstrual flow, vaginal discharge, and symptom log for a specific calendar date.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "description": "Calendar date key (YYYY-MM-DD).",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "flow": {
+          "type": "string",
+          "description": "Period flow intensity.",
+          "enum": ["none", "light", "medium", "heavy"]
+        },
+        "discharge": {
+          "type": "string",
+          "description": "Vaginal discharge or comfort observation, or null if none selected.",
+          "enum": ["clear", "creamy", "dry", "itch", "odor"]
+        },
+        "symptoms": {
+          "type": "array",
+          "description": "Bounded list of up to 4 symptoms logged for the day."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional personal note.",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when log entry was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when log entry was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "date",
+        "flow",
+        "discharge",
+        "symptoms",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizHistoryEntry": {
+      "title": "QuizHistoryEntry",
+      "description": "Completed PCOS & vaginal health guided quiz snapshot.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "totalScore": {
+          "type": "integer",
+          "description": "Computed quiz indicator score (0 to 20)."
+        },
+        "level": {
+          "type": "string",
+          "description": "Result classification tier.",
+          "enum": ["low", "moderate", "elevated"]
+        },
+        "hasVaginalFlag": {
+          "type": "boolean",
+          "description": "Whether vaginal discomfort symptoms were flagged."
+        },
+        "answerCodes": {
+          "type": "array",
+          "description": "Compact list of encoded question/option selections (max 5 items)."
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when quiz was completed."
+        }
+      },
+      "required": [
+        "uid",
+        "totalScore",
+        "level",
+        "hasVaginalFlag",
+        "answerCodes",
+        "completedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user cycle profile document strictly owned by userId."
+    },
+    "/users/{userId}/logs/{logId}": {
+      "schema": {
+        "$ref": "#/entities/DayLog"
+      },
+      "description": "Daily cycle logs under the authenticated owner's profile."
+    },
+    "/users/{userId}/quizHistory/{quizId}": {
+      "schema": {
+        "$ref": "#/entities/QuizHistoryEntry"
+      },
+      "description": "Saved PCOS & vaginal health quiz results under the authenticated owner's profile."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none" role="img" aria-label="Sketched drawing of Reclined Bound Angle Pose (Supta Baddha Konasana) for periods irregularity">
+  <!-- Mat baseline -->
+  <path d="M36 184 Q160 182 284 185" stroke="#887176" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.65"/>
+  <path d="M48 188 Q160 186 272 189" stroke="#887176" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.35"/>
+
+  <!-- Supportive bolster along spine -->
+  <path d="M148 148 C176 132 232 124 252 138 C258 144 258 172 246 177 L142 178 C134 174 138 156 148 148 Z" fill="#844E5F" fill-opacity="0.1" stroke="#554246" stroke-width="1.4" stroke-dasharray="4 3"/>
+
+  <!-- Pelvic circulation flow waves -->
+  <path d="M104 128 C120 116 142 116 156 128" stroke="#700736" stroke-width="1.2" stroke-dasharray="3 4" stroke-opacity="0.5"/>
+  <path d="M178 102 C198 94 222 94 240 104" stroke="#700736" stroke-width="1.1" stroke-dasharray="3 4" stroke-opacity="0.45"/>
+
+  <!-- Garment wash -->
+  <path d="M138 144 C168 128 206 118 228 126 C230 142 214 156 184 162 C158 166 138 164 132 154 Z" fill="#F9DBE1" fill-opacity="0.45"/>
+
+  <!-- Head resting back on bolster -->
+  <ellipse cx="248" cy="118" rx="12" ry="11.5" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="262" cy="122" r="4.8" stroke="#24181D" stroke-width="1.7"/>
+
+  <!-- Gently supported arched spine over bolster -->
+  <path d="M236 124 C214 124 186 130 156 146 C140 154 128 164 124 176" stroke="#24181D" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M234 138 C208 144 178 156 152 172" stroke="#24181D" stroke-width="1.9" stroke-linecap="round"/>
+
+  <!-- Diamond-opened knees & feet together -->
+  <path d="M128 164 C112 146 92 142 84 152 C78 160 88 172 108 177" stroke="#24181D" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M138 170 C118 168 92 172 68 177 C60 179 62 183 72 182 L114 180" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <!-- Feet pressed gently together -->
+  <ellipse cx="64" cy="177" rx="8" ry="5" stroke="#24181D" stroke-width="1.8"/>
+
+  <!-- Arms relaxed open or resting softly on lower belly -->
+  <path d="M204 132 C194 146 180 152 162 150" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+</svg>

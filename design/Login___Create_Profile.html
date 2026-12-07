@@ -1,0 +1,430 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Create Profile — BloomCycle</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0d1bfe9997c3db4b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#700736',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#8F244D',
+        'on-primary-container': '#FFD9E1',
+        'secondary': '#844E5F',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFD9E2',
+        'on-secondary-container': '#4F2131',
+        'tertiary': '#004112',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#C7FFC3',
+        'on-tertiary-container': '#00390F',
+        'error': '#B02D30',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD7',
+        'on-error-container': '#8E111B',
+        'blood-red': '#B02D30',
+        'on-blood-red': '#FFFFFF',
+        'blood-red-container': '#FFDAD7',
+        'on-blood-red-container': '#410005',
+        'background': '#FFF8F8',
+        'on-background': '#24181D',
+        'surface': '#FFF8F8',
+        'surface-dim': '#E9D5DC',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFF0F4',
+        'surface-container': '#FEE8EF',
+        'surface-container-high': '#F8E3EA',
+        'surface-container-highest': '#F2DDE4',
+        'on-surface': '#24181D',
+        'surface-variant': '#F9DBE1',
+        'on-surface-variant': '#554246',
+        'outline': '#887176',
+        'outline-variant': '#DBC0C5',
+        'inverse-surface': '#3A2D32',
+        'inverse-on-surface': '#FFECF2',
+        'inverse-primary': '#FFB1C5',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant"', 'sans-serif'],
+        'headline': ['"Cormorant"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col justify-between bg-surface px-gutter-lg py-gutter-xl">
+
+    <!-- Top Brand Header -->
+    <header class="max-w-[1200px] w-full mx-auto flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">spa</span>
+        </div>
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">BloomCycle</span>
+      </div>
+      <span class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant px-gutter-md py-gutter-xs shrink-0">
+        <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">lock</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Private</span>
+      </span>
+    </header>
+
+    <!-- Centered Auth & Profile Card -->
+    <main class="w-full max-w-[460px] mx-auto my-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Mode Switcher Pills -->
+      <div class="grid grid-cols-2 gap-gutter-xs rounded-full bg-surface-container-low border border-outline-variant p-gutter-xs" role="tablist" aria-label="Account mode">
+        <button id="tab-login" type="button" role="tab" aria-selected="true" class="rounded-full bg-primary text-on-primary py-gutter-sm px-gutter-md font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Sign in</span>
+        </button>
+        <button id="tab-profile" type="button" role="tab" aria-selected="false" class="rounded-full text-on-surface-variant hover:text-on-surface py-gutter-sm px-gutter-md font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Create profile</span>
+        </button>
+      </div>
+
+      <!-- STEP 1: Login Card -->
+      <section id="login-panel" class="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-gutter-xs text-center">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+            Welcome back
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Track your periods, predict next month, and check PCOS &amp; vaginal health.
+          </p>
+        </header>
+
+        <!-- Social Sign-In Options: Google & Apple -->
+        <div class="flex flex-col gap-gutter-sm">
+          <button id="google-signin-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"></path>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"></path>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"></path>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"></path>
+            </svg>
+            <span data-design-text-token="label-lg">Continue with Google</span>
+          </button>
+
+          <button id="apple-signin-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <svg class="w-5 h-5 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"></path>
+            </svg>
+            <span data-design-text-token="label-lg">Continue with Apple</span>
+          </button>
+        </div>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex-1 h-px bg-outline-variant"></div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">or continue with email</span>
+          <div class="flex-1 h-px bg-outline-variant"></div>
+        </div>
+
+        <!-- Email Form -->
+        <form id="email-login-form" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="email-input" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">
+              Email address
+            </label>
+            <input id="email-input" type="email" required placeholder="maya@example.com" class="w-full rounded DEFAULT border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-primary">
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-lg">Continue with email</span>
+          </button>
+        </form>
+
+        <p id="social-status-msg" data-design-text-token="body-md" class="hidden text-center font-body text-body-md text-primary"></p>
+      </section>
+
+      <!-- STEP 2: Create Profile Panel -->
+      <section id="profile-panel" class="hidden rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-xl flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Personalize your tracker</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+            Create your profile
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            We use this to predict next month&#39;s dates and tailor your PCOS &amp; cycle insights.
+          </p>
+        </header>
+
+        <form id="create-profile-form" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="profile-name" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">
+              First name
+            </label>
+            <input id="profile-name" type="text" required placeholder="Maya" class="w-full rounded DEFAULT border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-primary">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Age group</span>
+            <div class="flex flex-wrap gap-gutter-xs" id="age-chips">
+              <button type="button" data-age="13-17" class="age-chip rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-surface-container-low">13–17</button>
+              <button type="button" data-age="18-21" class="age-chip rounded-full border border-primary bg-secondary-container text-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-sm">18–21</button>
+              <button type="button" data-age="22-25" class="age-chip rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-surface-container-low">22–25</button>
+              <button type="button" data-age="26+" class="age-chip rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-surface-container-low">26+</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="last-period-date" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">
+                Last period start
+              </label>
+              <input id="last-period-date" type="date" value="2026-11-15" class="w-full rounded DEFAULT border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface focus:border-primary focus:ring-primary">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="cycle-length-select" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">
+                Average cycle
+              </label>
+              <select id="cycle-length-select" class="w-full rounded DEFAULT border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                <option value="28">28 days</option>
+                <option value="29" selected>29 days</option>
+                <option value="30">30 days</option>
+                <option value="32">32 days</option>
+                <option value="unknown">Not sure yet</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary mt-gutter-xs">
+            <span data-design-text-token="label-lg">Save profile &amp; open calendar</span>
+          </button>
+        </form>
+
+        <div id="profile-success-banner" class="hidden rounded-md bg-tertiary-container text-on-tertiary-container p-gutter-md flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+          <p id="profile-success-text" data-design-text-token="body-md" class="font-body text-body-md"></p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-[1200px] w-full mx-auto text-center">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-balance">
+        BloomCycle • Private cycle &amp; PCOS care
+      </p>
+    </footer>
+  </div>
+
+  <!-- Set Password Pop-up Window (Modal) -->
+  <div id="password-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-inverse-surface/40 p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="password-modal-title">
+    <div class="w-full max-w-[420px] rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+      <header class="flex items-start justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-md" id="modal-email-pill" class="inline-flex items-center self-start rounded-full bg-secondary-container text-on-secondary-container px-gutter-md py-gutter-xs font-mono text-mono-md">
+            maya@example.com
+          </span>
+          <h2 id="password-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Set your password
+          </h2>
+        </div>
+        <button id="close-modal-btn" type="button" aria-label="Close password window" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+        Create a password to keep your cycle dates and PCOS check private.
+      </p>
+
+      <form id="set-password-form" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="new-password" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">
+            Password
+          </label>
+          <div class="relative">
+            <input id="new-password" type="password" required minlength="8" placeholder="At least 8 characters" class="w-full rounded DEFAULT border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-sm pr-10 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-primary">
+            <button id="toggle-pwd-btn" type="button" aria-label="Show password" class="absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface p-1">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="confirm-password" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">
+            Confirm password
+          </label>
+          <input id="confirm-password" type="password" required minlength="8" placeholder="Re-enter your password" class="w-full rounded DEFAULT border border-outline-variant bg-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-primary">
+        </div>
+
+        <p id="password-error" data-design-text-token="label-sm" class="hidden font-label text-label-sm text-blood-red"></p>
+
+        <button type="submit" class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container">
+          <span data-design-text-token="label-lg">Save password &amp; create profile</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tabLogin = document.getElementById('tab-login');
+      const tabProfile = document.getElementById('tab-profile');
+      const loginPanel = document.getElementById('login-panel');
+      const profilePanel = document.getElementById('profile-panel');
+      const passwordModal = document.getElementById('password-modal');
+      const emailInput = document.getElementById('email-input');
+      const modalEmailPill = document.getElementById('modal-email-pill');
+
+      function showLogin() {
+        tabLogin.className = 'rounded-full bg-primary text-on-primary py-gutter-sm px-gutter-md font-label text-label-lg transition-colors duration-state-change';
+        tabProfile.className = 'rounded-full text-on-surface-variant hover:text-on-surface py-gutter-sm px-gutter-md font-label text-label-lg transition-colors duration-state-change';
+        tabLogin.setAttribute('aria-selected', 'true');
+        tabProfile.setAttribute('aria-selected', 'false');
+        loginPanel.classList.remove('hidden');
+        profilePanel.classList.add('hidden');
+        profilePanel.classList.remove('flex');
+      }
+
+      function showProfile() {
+        tabProfile.className = 'rounded-full bg-primary text-on-primary py-gutter-sm px-gutter-md font-label text-label-lg transition-colors duration-state-change';
+        tabLogin.className = 'rounded-full text-on-surface-variant hover:text-on-surface py-gutter-sm px-gutter-md font-label text-label-lg transition-colors duration-state-change';
+        tabProfile.setAttribute('aria-selected', 'true');
+        tabLogin.setAttribute('aria-selected', 'false');
+        loginPanel.classList.add('hidden');
+        profilePanel.classList.remove('hidden');
+        profilePanel.classList.add('flex');
+      }
+
+      tabLogin.addEventListener('click', showLogin);
+      tabProfile.addEventListener('click', showProfile);
+
+      function handleSocial(provider) {
+        const msg = document.getElementById('social-status-msg');
+        msg.textContent = `Signed in with ${provider}. Taking you to profile setup...`;
+        msg.classList.remove('hidden');
+        setTimeout(() => {
+          msg.classList.add('hidden');
+          showProfile();
+        }, 700);
+      }
+
+      document.getElementById('google-signin-btn').addEventListener('click', () => handleSocial('Google'));
+      document.getElementById('apple-signin-btn').addEventListener('click', () => handleSocial('Apple'));
+
+      document.getElementById('email-login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const emailVal = emailInput.value.trim() || 'maya@example.com';
+        modalEmailPill.textContent = emailVal;
+        passwordModal.classList.remove('hidden');
+      });
+
+      document.getElementById('close-modal-btn').addEventListener('click', () => {
+        passwordModal.classList.add('hidden');
+      });
+
+      document.getElementById('toggle-pwd-btn').addEventListener('click', () => {
+        const pwd = document.getElementById('new-password');
+        pwd.type = pwd.type === 'password' ? 'text' : 'password';
+      });
+
+      document.getElementById('set-password-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const p1 = document.getElementById('new-password').value;
+        const p2 = document.getElementById('confirm-password').value;
+        const err = document.getElementById('password-error');
+        if (p1 !== p2) {
+          err.textContent = 'Passwords do not match. Please try again.';
+          err.classList.remove('hidden');
+          return;
+        }
+        err.classList.add('hidden');
+        passwordModal.classList.add('hidden');
+        showProfile();
+      });
+
+      document.querySelectorAll('.age-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.age-chip').forEach(c => {
+            c.className = 'age-chip rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-surface-container-low';
+          });
+          btn.className = 'age-chip rounded-full border border-primary bg-secondary-container text-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-sm';
+        });
+      });
+
+      document.getElementById('create-profile-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('profile-name').value.trim() || 'Maya';
+        const cycle = document.getElementById('cycle-length-select').value;
+        const banner = document.getElementById('profile-success-banner');
+        const text = document.getElementById('profile-success-text');
+        text.textContent = `Welcome, ${name}! Your ${cycle === 'unknown' ? '28-day' : cycle + '-day'} cycle calendar is ready.`;
+        banner.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

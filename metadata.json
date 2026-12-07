@@ -1,0 +1,6 @@
+{
+  "name": "BloomCycle",
+  "description": "Private menstrual cycle tracker, next-month predictor, and guided PCOS & vaginal health companion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

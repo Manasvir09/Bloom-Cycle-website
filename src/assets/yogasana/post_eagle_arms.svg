@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none" role="img" aria-label="Sketched drawing of Seated Eagle Arms Shoulder Release post pregnancy">
+  <!-- Mat baseline -->
+  <path d="M56 184 Q160 182 264 185" stroke="#887176" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.65"/>
+  <path d="M68 188 Q160 186 252 189" stroke="#887176" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.35"/>
+
+  <!-- Cushion under hips -->
+  <ellipse cx="160" cy="176" rx="34" ry="7" fill="#844E5F" fill-opacity="0.1" stroke="#554246" stroke-width="1.4"/>
+
+  <!-- Upper back shoulder-release arrows -->
+  <path d="M116 90 C104 98 104 114 116 122" stroke="#700736" stroke-width="1.2" stroke-dasharray="3 3" stroke-opacity="0.5"/>
+  <path d="M204 90 C216 98 216 114 204 122" stroke="#700736" stroke-width="1.2" stroke-dasharray="3 3" stroke-opacity="0.5"/>
+
+  <!-- Garment wash -->
+  <path d="M142 82 C136 106 134 132 138 156 C148 162 172 162 182 156 C186 132 184 106 178 82 Z" fill="#F9DBE1" fill-opacity="0.45"/>
+  <path d="M134 156 C108 158 92 166 96 176 C112 182 208 182 224 176 C228 166 212 158 186 156 Z" fill="#844E5F" fill-opacity="0.12"/>
+
+  <!-- Head & bun upright -->
+  <ellipse cx="160" cy="56" rx="11.5" ry="13.5" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="160" cy="39" r="5.2" stroke="#24181D" stroke-width="1.7"/>
+  <path d="M155 56 Q157 58 159 56 M161 56 Q163 58 165 56" stroke="#24181D" stroke-width="1.1" stroke-linecap="round"/>
+
+  <!-- Neck & shoulders -->
+  <path d="M156 69 C154 75 148 79 138 82" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <path d="M164 69 C166 75 172 79 182 82" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Upright torso -->
+  <path d="M140 82 C136 104 136 132 138 154" stroke="#24181D" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M180 82 C184 104 184 132 182 154" stroke="#24181D" stroke-width="2.1" stroke-linecap="round"/>
+
+  <!-- Crossed legs (Sukhasana) -->
+  <path d="M138 154 C112 156 92 165 96 174 C102 180 132 180 160 176 C188 180 218 180 224 174 C228 165 208 156 182 154" stroke="#24181D" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M126 172 C142 167 178 167 194 172" stroke="#24181D" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Eagle wrapped arms at chest/face center -->
+  <path d="M138 84 C132 96 142 114 156 116 C166 117 170 104 166 86 C164 80 162 74 160 72" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <path d="M182 84 C188 96 178 114 164 116 C154 117 150 104 154 86 C156 80 158 74 160 72" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <!-- Raised palms pressed gently together -->
+  <path d="M160 66 L160 88" stroke="#24181D" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

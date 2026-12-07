@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none" role="img" aria-label="Sketched drawing of Wide-Legged Bolster Forward Fold (Upavistha Konasana) for menopause">
+  <!-- Mat baseline -->
+  <path d="M36 184 Q160 182 284 185" stroke="#887176" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.65"/>
+  <path d="M48 188 Q160 186 272 189" stroke="#887176" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.35"/>
+
+  <!-- Cooling bolster upright/angled supporting torso & forehead -->
+  <path d="M156 120 C176 112 204 126 210 148 C214 164 202 178 182 179 L154 179 C144 174 144 132 156 120 Z" fill="#844E5F" fill-opacity="0.1" stroke="#554246" stroke-width="1.4" stroke-dasharray="4 3"/>
+
+  <!-- Cooling exhale waves -->
+  <path d="M108 98 C134 82 168 84 192 100" stroke="#700736" stroke-width="1.2" stroke-dasharray="3 4" stroke-opacity="0.5"/>
+
+  <!-- Garment wash -->
+  <path d="M90 144 C108 112 142 104 172 118 C176 134 162 150 134 156 C112 160 92 156 86 150 Z" fill="#F9DBE1" fill-opacity="0.45"/>
+  <path d="M90 156 C134 156 202 160 250 168 L248 179 L86 179 Z" fill="#844E5F" fill-opacity="0.12"/>
+
+  <!-- Wide seated legs opening comfortably forward-outward -->
+  <path d="M90 144 C78 156 80 174 96 178 L248 176" stroke="#24181D" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M132 158 L248 166" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <!-- Flexed foot -->
+  <path d="M248 176 L252 152 C252 146 258 148 258 156 L254 176" stroke="#24181D" stroke-width="1.9" stroke-linecap="round"/>
+
+  <!-- Torso draped peacefully forward over bolster -->
+  <path d="M90 144 C104 112 138 102 174 116 C182 120 188 126 192 132" stroke="#24181D" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Head resting calmly sideways/down on bolster -->
+  <ellipse cx="198" cy="126" rx="12" ry="11" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="188" cy="116" r="4.6" stroke="#24181D" stroke-width="1.7"/>
+
+  <!-- Forearms cradled comfortably around bolster -->
+  <path d="M162 122 C178 138 196 156 202 172 C194 176 178 174 168 164" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+</svg>

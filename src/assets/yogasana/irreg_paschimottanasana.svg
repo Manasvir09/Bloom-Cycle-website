@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none" role="img" aria-label="Sketched drawing of Seated Forward Fold (Paschimottanasana) for periods irregularity">
+  <!-- Mat baseline -->
+  <path d="M40 184 Q160 182 280 185" stroke="#887176" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.65"/>
+  <path d="M52 188 Q160 186 268 189" stroke="#887176" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.35"/>
+
+  <!-- Breath lengthening arc along spine -->
+  <path d="M98 112 C126 88 174 86 206 108" stroke="#700736" stroke-width="1.2" stroke-dasharray="3 4" stroke-opacity="0.5"/>
+
+  <!-- Garment wash -->
+  <path d="M92 146 C112 114 152 104 182 120 C186 136 168 154 138 158 C114 162 94 160 88 154 Z" fill="#F9DBE1" fill-opacity="0.45"/>
+  <path d="M92 158 L244 168 L244 179 L88 179 Z" fill="#844E5F" fill-opacity="0.12"/>
+
+  <!-- Seated hips & lengthened legs extending right -->
+  <path d="M92 144 C82 156 82 174 96 178 L246 178" stroke="#24181D" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M126 160 L246 168" stroke="#24181D" stroke-width="2.1" stroke-linecap="round"/>
+
+  <!-- Vertical flexed feet -->
+  <path d="M246 178 L250 150 C250 144 256 144 256 152 L254 178 C252 181 248 181 246 178 Z" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Folding upper torso & curved spine -->
+  <path d="M92 144 C106 110 146 98 186 118 C194 122 200 128 204 134" stroke="#24181D" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M114 126 C138 112 164 114 186 126" stroke="#24181D" stroke-width="1" stroke-linecap="round" stroke-opacity="0.45"/>
+
+  <!-- Head softened forward toward shins -->
+  <ellipse cx="214" cy="134" rx="11.5" ry="12.5" transform="rotate(24 214 134)" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="206" cy="120" r="4.8" stroke="#24181D" stroke-width="1.7"/>
+
+  <!-- Extended arms reaching calmly to ankles/shins -->
+  <path d="M174 120 C196 138 220 152 246 158" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,220 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Global Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidDateKey(key) {
+      return key is string && key.size() == 10 && key.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedPhoneSession() {
+      return request.auth.token.firebase.sign_in_provider == 'phone'
+        && request.auth.token.phone_number is string
+        && request.auth.token.phone_number.size() > 0;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isSignedIn()
+        && request.auth.uid == userId
+        && (request.auth.token.email_verified == true || isVerifiedPhoneSession());
+    }
+
+    function hasParentProfile(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'name', 'email', 'ageGroup', 'lastPeriodStart',
+          'cycleLength', 'periodDuration', 'authProvider', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'name', 'email', 'phoneNumber', 'ageGroup', 'lastPeriodStart',
+          'cycleLength', 'cycleLengthUnknown', 'periodDuration', 'authProvider',
+          'createdAt', 'updatedAt'
+        ])
+        && data.uid is string
+        && isValidId(data.uid)
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 80
+        && data.email is string
+        && data.email.size() <= 160
+        && (data.authProvider == 'phone' || data.email.size() >= 3)
+        && (!('phoneNumber' in data) || (data.phoneNumber is string && data.phoneNumber.size() <= 32))
+        && data.ageGroup in ['13-17', '18-21', '22-25', '26+']
+        && isValidDateKey(data.lastPeriodStart)
+        && data.cycleLength is int
+        && data.cycleLength >= 18
+        && data.cycleLength <= 60
+        && (!('cycleLengthUnknown' in data) || data.cycleLengthUnknown is bool)
+        && data.periodDuration is int
+        && data.periodDuration >= 2
+        && data.periodDuration <= 14
+        && data.authProvider in ['email', 'google', 'apple', 'phone']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDayLog(data, userId, logId) {
+      return data.keys().hasAll([
+          'uid', 'date', 'flow', 'discharge', 'symptoms', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'date', 'flow', 'discharge', 'symptoms', 'note', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string
+        && isValidId(data.uid)
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidDateKey(data.date)
+        && data.date == logId
+        && data.flow in ['none', 'light', 'medium', 'heavy']
+        && (data.discharge == null || (data.discharge is string && data.discharge in ['clear', 'creamy', 'dry', 'itch', 'odor']))
+        && data.symptoms is list
+        && data.symptoms.size() <= 4
+        && data.symptoms.hasOnly(['cramps', 'bloating', 'acne', 'fatigue'])
+        && (!('note' in data) || (data.note is string && data.note.size() <= 500))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAnswerCode(code) {
+      return code is string && code.size() >= 3 && code.size() <= 16;
+    }
+
+    function isValidQuizHistory(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'totalScore', 'level', 'hasVaginalFlag', 'answerCodes', 'completedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'totalScore', 'level', 'hasVaginalFlag', 'answerCodes', 'completedAt'
+        ])
+        && data.uid is string
+        && isValidId(data.uid)
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && data.totalScore is int
+        && data.totalScore >= 0
+        && data.totalScore <= 20
+        && data.level in ['low', 'moderate', 'elevated']
+        && data.hasVaginalFlag is bool
+        && data.answerCodes is list
+        && data.answerCodes.size() == 5
+        && isValidAnswerCode(data.answerCodes[0])
+        && isValidAnswerCode(data.answerCodes[1])
+        && isValidAnswerCode(data.answerCodes[2])
+        && isValidAnswerCode(data.answerCodes[3])
+        && isValidAnswerCode(data.answerCodes[4])
+        && data.completedAt is timestamp;
+    }
+
+    // 4. Collection Rules
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isVerifiedOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isVerifiedOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().authProvider == existing().authProvider
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'email', 'phoneNumber', 'ageGroup', 'lastPeriodStart',
+          'cycleLength', 'cycleLengthUnknown', 'periodDuration', 'updatedAt'
+        ]);
+
+      allow delete: if isValidId(userId) && isVerifiedOwner(userId);
+
+      // Daily Cycle Logs Subcollection
+      match /logs/{logId} {
+        allow get: if isValidId(userId)
+          && isValidDateKey(logId)
+          && isVerifiedOwner(userId);
+
+        allow list: if isValidId(userId)
+          && isVerifiedOwner(userId)
+          && resource.data.uid == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidDateKey(logId)
+          && isVerifiedOwner(userId)
+          && isValidDayLog(incoming(), userId, logId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && hasParentProfile(userId);
+
+        allow update: if isValidId(userId)
+          && isValidDateKey(logId)
+          && isVerifiedOwner(userId)
+          && isValidDayLog(incoming(), userId, logId)
+          && incoming().uid == existing().uid
+          && incoming().date == existing().date
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'flow', 'discharge', 'symptoms', 'note', 'updatedAt'
+          ]);
+
+        allow delete: if isValidId(userId)
+          && isValidDateKey(logId)
+          && isVerifiedOwner(userId);
+      }
+
+      // PCOS Quiz History Subcollection (Append-only snapshots)
+      match /quizHistory/{quizId} {
+        allow get: if isValidId(userId)
+          && isValidId(quizId)
+          && isVerifiedOwner(userId);
+
+        allow list: if isValidId(userId)
+          && isVerifiedOwner(userId)
+          && resource.data.uid == request.auth.uid;
+
+        allow create: if isValidId(userId)
+          && isValidId(quizId)
+          && isVerifiedOwner(userId)
+          && isValidQuizHistory(incoming(), userId)
+          && incoming().completedAt == request.time
+          && hasParentProfile(userId);
+
+        allow update: if false;
+
+        allow delete: if isValidId(userId)
+          && isValidId(quizId)
+          && isVerifiedOwner(userId);
+      }
+    }
+  }
+}

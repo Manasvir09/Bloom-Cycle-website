@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none" role="img" aria-label="Sketched drawing of Supported Camel Pose (Ustrasana) for periods irregularity">
+  <!-- Mat baseline -->
+  <path d="M50 184 Q160 182 270 185" stroke="#887176" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.65"/>
+  <path d="M62 188 Q160 186 258 189" stroke="#887176" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.35"/>
+
+  <!-- Heart & chest opening flow curve -->
+  <path d="M188 58 C206 72 214 96 208 118" stroke="#700736" stroke-width="1.2" stroke-dasharray="3 4" stroke-opacity="0.5"/>
+
+  <!-- Garment wash -->
+  <path d="M148 76 C168 74 184 90 184 114 C180 132 162 138 144 134 C140 112 142 90 148 76 Z" fill="#F9DBE1" fill-opacity="0.45"/>
+  <path d="M144 134 L172 134 L164 176 L142 176 Z" fill="#844E5F" fill-opacity="0.12"/>
+
+  <!-- Kneeling thighs & shins grounded on mat -->
+  <path d="M148 134 L148 176" stroke="#24181D" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M168 128 L168 176" stroke="#24181D" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Shins extending back to left along mat -->
+  <path d="M168 176 C168 180 162 182 154 182 L106 181 C100 181 98 177 104 175 L148 175" stroke="#24181D" stroke-width="2.1" stroke-linecap="round"/>
+
+  <!-- Torso lifted and gently arched open -->
+  <path d="M168 128 C184 112 188 90 176 74" stroke="#24181D" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M148 134 C144 116 144 96 152 78" stroke="#24181D" stroke-width="2.1" stroke-linecap="round"/>
+
+  <!-- Head lifted softly with chin tucked safely (neutral/gentle gaze) -->
+  <ellipse cx="164" cy="56" rx="11.5" ry="13" transform="rotate(-14 164 56)" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="151" cy="52" r="4.8" stroke="#24181D" stroke-width="1.7"/>
+
+  <!-- Hands supporting sacrum/lower back (accessible supported variation) -->
+  <path d="M158 78 C144 96 134 114 142 128 C146 134 154 132 158 128" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <!-- Subtle optional reach line toward heels -->
+  <path d="M140 128 C128 144 118 160 110 174" stroke="#700736" stroke-width="1" stroke-dasharray="3 4" stroke-opacity="0.4"/>
+</svg>

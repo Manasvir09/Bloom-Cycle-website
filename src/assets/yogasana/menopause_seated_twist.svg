@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none" role="img" aria-label="Sketched drawing of Seated Spinal Twist (Ardha Matsyendrasana) for menopause">
+  <!-- Mat baseline -->
+  <path d="M50 184 Q160 182 270 185" stroke="#887176" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.65"/>
+  <path d="M62 188 Q160 186 258 189" stroke="#887176" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.35"/>
+
+  <!-- Folded blanket under sitting bones -->
+  <ellipse cx="160" cy="176" rx="34" ry="7" fill="#844E5F" fill-opacity="0.1" stroke="#554246" stroke-width="1.4"/>
+
+  <!-- Rotational spine breath arc -->
+  <path d="M132 106 C150 96 178 96 194 110" stroke="#700736" stroke-width="1.2" stroke-dasharray="3 4" stroke-opacity="0.5"/>
+  <path d="M190 104 L195 111 L187 111" stroke="#700736" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.55"/>
+
+  <!-- Garment wash -->
+  <path d="M142 82 C136 108 136 134 142 158 C154 162 174 162 182 154 C186 130 182 104 176 82 Z" fill="#F9DBE1" fill-opacity="0.45"/>
+  <path d="M134 156 C112 162 98 170 104 178 L216 178 C222 168 206 158 182 154 Z" fill="#844E5F" fill-opacity="0.12"/>
+
+  <!-- Head & bun turned gently toward twist -->
+  <ellipse cx="162" cy="56" rx="11.5" ry="13" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="152" cy="43" r="4.8" stroke="#24181D" stroke-width="1.7"/>
+  <path d="M164 56 Q167 58 169 56" stroke="#24181D" stroke-width="1.1" stroke-linecap="round"/>
+
+  <!-- Tall twisted torso -->
+  <path d="M156 69 C148 76 140 82 140 94 C138 118 140 140 144 158" stroke="#24181D" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M166 69 C174 76 180 82 180 94 C182 118 180 140 176 158" stroke="#24181D" stroke-width="2.1" stroke-linecap="round"/>
+
+  <!-- Lower bent leg resting on mat -->
+  <path d="M144 158 C118 158 102 166 106 175 C112 181 148 181 182 176" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Top knee upright crossed over thigh, foot grounded -->
+  <path d="M174 154 C194 134 198 118 184 114 C172 110 162 128 164 154 L164 176" stroke="#24181D" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M164 176 L154 179 C150 180 154 182 166 181 L172 178" stroke="#24181D" stroke-width="1.9" stroke-linecap="round"/>
+
+  <!-- Front arm hugging upright knee softly; back hand grounded behind sacrum -->
+  <path d="M176 88 C194 102 198 124 182 134 C172 138 162 134 154 128" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <path d="M140 88 C126 114 120 146 118 178 L126 179" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #700736;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #8F244D;
+  --color-on-primary-container: #FFD9E1;
+  --color-secondary: #844E5F;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #FFD9E2;
+  --color-on-secondary-container: #4F2131;
+  --color-tertiary: #004112;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #C7FFC3;
+  --color-on-tertiary-container: #00390F;
+  --color-error: #B02D30;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD7;
+  --color-on-error-container: #8E111B;
+  --color-blood-red: #B02D30;
+  --color-on-blood-red: #FFFFFF;
+  --color-blood-red-container: #FFDAD7;
+  --color-on-blood-red-container: #410005;
+  --color-background: #FFF8F8;
+  --color-on-background: #24181D;
+  --color-surface: #FFF8F8;
+  --color-surface-dim: #E9D5DC;
+  --color-surface-bright: #FFFFFF;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #FFF0F4;
+  --color-surface-container: #FEE8EF;
+  --color-surface-container-high: #F8E3EA;
+  --color-surface-container-highest: #F2DDE4;
+  --color-on-surface: #24181D;
+  --color-surface-variant: #F9DBE1;
+  --color-on-surface-variant: #554246;
+  --color-outline: #887176;
+  --color-outline-variant: #DBC0C5;
+  --color-inverse-surface: #3A2D32;
+  --color-inverse-on-surface: #FFECF2;
+  --color-inverse-primary: #FFB1C5;
+
+  --font-display: "Cormorant", Georgia, serif;
+  --font-headline: "Cormorant", Georgia, serif;
+  --font-title: "Lato", system-ui, sans-serif;
+  --font-body: "Lato", system-ui, sans-serif;
+  --font-label: "Lato", system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #FFF8F8;
+    color: #24181D;
+    font-family: "Lato", system-ui, sans-serif;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

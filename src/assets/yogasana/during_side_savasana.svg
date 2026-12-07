@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none" role="img" aria-label="Sketched drawing of Side-Lying Restorative Savasana during pregnancy">
+  <!-- Mat baseline -->
+  <path d="M36 178 Q160 176 284 179" stroke="#887176" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.65"/>
+  <path d="M48 182 Q160 180 272 183" stroke="#887176" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.35"/>
+
+  <!-- Head pillow -->
+  <path d="M228 148 C238 142 262 142 270 152 C272 162 266 174 252 174 L228 174 Z" fill="#844E5F" fill-opacity="0.1" stroke="#554246" stroke-width="1.4"/>
+
+  <!-- Bolster under upper knee -->
+  <ellipse cx="102" cy="158" rx="34" ry="15" fill="#844E5F" fill-opacity="0.1" stroke="#554246" stroke-width="1.4" stroke-dasharray="4 3"/>
+
+  <!-- Garment wash -->
+  <path d="M138 122 C164 114 198 118 214 132 C216 148 208 164 192 168 C164 172 138 164 128 148 Z" fill="#F9DBE1" fill-opacity="0.45"/>
+
+  <!-- Head resting on pillow -->
+  <ellipse cx="240" cy="144" rx="13" ry="12" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="253" cy="140" r="5" stroke="#24181D" stroke-width="1.7"/>
+  <path d="M236 144 Q238 146 240 144" stroke="#24181D" stroke-width="1.1" stroke-linecap="round"/>
+
+  <!-- Torso side-lying with soft maternity belly curve -->
+  <path d="M227 146 C206 130 176 122 142 128 C128 130 120 140 124 156" stroke="#24181D" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M214 166 C194 172 166 172 144 166" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <!-- Soft belly support arc -->
+  <path d="M168 124 C162 114 146 116 142 128" stroke="#700736" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.5"/>
+
+  <!-- Upper arm resting gently over side/belly -->
+  <path d="M204 134 C194 146 182 150 166 144 C160 142 156 136 160 132" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <!-- Lower arm bent softly near pillow -->
+  <path d="M222 164 C232 168 242 166 246 158" stroke="#24181D" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Top knee bent forward over bolster -->
+  <path d="M134 136 C112 128 90 134 84 146 C82 154 96 160 116 158" stroke="#24181D" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M84 148 C68 158 56 166 50 172 C48 175 56 176 64 172" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Bottom leg gently extended behind -->
+  <path d="M126 166 C98 168 68 172 46 174 C40 174 38 169 45 167" stroke="#24181D" stroke-width="1.9" stroke-linecap="round"/>
+
+  <!-- Gentle relaxation wave above -->
+  <path d="M140 98 C164 90 194 90 218 100" stroke="#700736" stroke-width="1.1" stroke-dasharray="3 4" stroke-opacity="0.45"/>
+</svg>

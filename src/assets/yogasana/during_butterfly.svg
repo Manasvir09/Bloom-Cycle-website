@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none" role="img" aria-label="Sketched drawing of Butterfly Pose (Baddha Konasana) during pregnancy">
+  <!-- Subtle mat baseline & sketch hatching (transparent background) -->
+  <path d="M52 184 Q160 182 268 185" stroke="#887176" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.65"/>
+  <path d="M62 188 Q160 186 258 189" stroke="#887176" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.35"/>
+  <path d="M112 187 l-5 5 M126 187 l-5 5 M144 186 l-4 5 M164 186 l-4 5 M184 186 l-5 5 M202 187 l-5 5" stroke="#887176" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.35"/>
+
+  <!-- Folded bolster cushion under hips -->
+  <path d="M122 174 C132 167 188 167 198 174 C202 178 198 183 190 183 L130 183 C122 183 118 178 122 174 Z" fill="#844E5F" fill-opacity="0.1" stroke="#554246" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- Soft garment watercolor tint -->
+  <path d="M144 82 C136 104 128 128 134 150 C142 162 178 162 185 148 C192 128 182 102 175 82 Z" fill="#F9DBE1" fill-opacity="0.45"/>
+  <path d="M132 152 C108 152 84 160 88 174 C96 181 130 179 156 177 C182 179 224 181 232 174 C236 160 212 152 188 152 Z" fill="#844E5F" fill-opacity="0.12"/>
+
+  <!-- Faint pencil construction / alignment arcs -->
+  <path d="M160 40 L160 174" stroke="#700736" stroke-width="0.9" stroke-dasharray="3 4" stroke-opacity="0.35"/>
+  <path d="M98 155 C115 145 130 144 142 150" stroke="#700736" stroke-width="1.1" stroke-dasharray="3 3" stroke-opacity="0.45"/>
+  <path d="M222 155 C205 145 190 144 178 150" stroke="#700736" stroke-width="1.1" stroke-dasharray="3 3" stroke-opacity="0.45"/>
+
+  <!-- Head & hair bun -->
+  <ellipse cx="160" cy="57" rx="11.5" ry="13.5" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <path d="M149 52 C151 42 169 41 171 52" stroke="#24181D" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="160" cy="40" r="5.5" stroke="#24181D" stroke-width="1.7"/>
+  <path d="M155 57 Q157 59 159 57 M162 57 Q164 59 166 57" stroke="#24181D" stroke-width="1.1" stroke-linecap="round"/>
+
+  <!-- Neck & shoulders -->
+  <path d="M156 70 C155 76 153 79 144 82" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <path d="M164 70 C165 76 167 79 176 82" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Torso with gentle maternity belly curve -->
+  <path d="M144 82 C136 98 134 114 132 132 C131 143 136 154 144 159" stroke="#24181D" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M176 82 C184 98 188 115 189 131 C190 144 183 155 175 159" stroke="#24181D" stroke-width="2.1" stroke-linecap="round"/>
+  <!-- Soft belly contour arc -->
+  <path d="M145 118 C154 126 170 126 179 118" stroke="#700736" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.5"/>
+  <path d="M142 136 C152 145 172 145 182 136" stroke="#24181D" stroke-width="1.1" stroke-linecap="round" stroke-opacity="0.45"/>
+
+  <!-- Bent knees butterflied wide -->
+  <path d="M135 152 C110 150 86 158 88 171 C90 179 116 179 148 175" stroke="#24181D" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M185 152 C210 150 234 158 232 171 C230 179 204 179 172 175" stroke="#24181D" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Secondary sketchy contour lines on knees -->
+  <path d="M94 162 C108 158 124 158 136 162" stroke="#24181D" stroke-width="1" stroke-linecap="round" stroke-opacity="0.45"/>
+  <path d="M226 162 C212 158 196 158 184 162" stroke="#24181D" stroke-width="1" stroke-linecap="round" stroke-opacity="0.45"/>
+
+  <!-- Soles of feet pressed together at center -->
+  <path d="M148 175 C154 167 166 167 172 175 C167 182 153 182 148 175 Z" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Arms & hands resting gently on ankles/feet -->
+  <path d="M143 84 C132 106 130 132 146 163" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <path d="M177 84 C188 106 190 132 174 163" stroke="#24181D" stroke-width="2" stroke-linecap="round"/>
+  <path d="M146 163 C149 167 154 169 157 167" stroke="#24181D" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M174 163 C171 167 166 169 163 167" stroke="#24181D" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
