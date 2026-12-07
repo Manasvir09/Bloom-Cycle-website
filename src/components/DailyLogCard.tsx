@@ -110,6 +110,9 @@ export const DailyLogCard: React.FC<DailyLogCardProps> = ({
             );
           })}
         </div>
+        <p className="font-body text-[12px] leading-4 text-on-surface-variant">
+          Logging Day 1 marks 4 days in the same period color; tap any day to adjust or clear.
+        </p>
       </div>
 
       {/* Vaginal Discharge Selector */}

@@ -15,6 +15,7 @@ import {
   updateUserProfileInFirestore,
   upsertDayLogInFirestore,
 } from './utils/firestoreService';
+import { addDays } from './utils/cycleMath';
 import {
   createDemoLogs,
   createDemoProfile,
@@ -146,16 +147,58 @@ export default function App() {
   };
 
   const handleUpdateLog = (dateKey: string, nextLog: DayLog) => {
-    const alreadyExists = Boolean(logs[dateKey]);
-    setLogs((prev) => ({ ...prev, [dateKey]: nextLog }));
+    const prevLog = logs[dateKey];
+    const prevFlow = prevLog?.flow || 'none';
+    const nextFlow = nextLog.flow || 'none';
+
+    const isNewPeriodDay = prevFlow === 'none' && nextFlow !== 'none';
+    const hasPrecedingFlow =
+      (logs[addDays(dateKey, -1)]?.flow || 'none') !== 'none' ||
+      (logs[addDays(dateKey, -2)]?.flow || 'none') !== 'none';
+
+    const updates: { dateKey: string; log: DayLog; alreadyExists: boolean }[] = [
+      { dateKey, log: nextLog, alreadyExists: Boolean(prevLog) },
+    ];
+
+    if (isNewPeriodDay && !hasPrecedingFlow) {
+      for (let offset = 1; offset <= 3; offset++) {
+        const followKey = addDays(dateKey, offset);
+        const existingFollow = logs[followKey];
+        const existingFollowFlow = existingFollow?.flow || 'none';
+        if (existingFollowFlow === 'none') {
+          const followLog: DayLog = {
+            date: followKey,
+            flow: nextFlow,
+            discharge: existingFollow?.discharge ?? null,
+            symptoms: existingFollow?.symptoms ?? [],
+            ...(existingFollow?.note ? { note: existingFollow.note } : {}),
+          };
+          updates.push({
+            dateKey: followKey,
+            log: followLog,
+            alreadyExists: Boolean(existingFollow),
+          });
+        }
+      }
+    }
+
+    setLogs((prev) => {
+      const next = { ...prev };
+      for (const u of updates) {
+        next[u.dateKey] = u.log;
+      }
+      return next;
+    });
 
     if (!isDemoMode && firebaseUser) {
-      void upsertDayLogInFirestore(
-        firebaseUser.uid,
-        dateKey,
-        nextLog,
-        alreadyExists
-      ).catch((err) => setAsyncError(err as Error));
+      for (const u of updates) {
+        void upsertDayLogInFirestore(
+          firebaseUser.uid,
+          u.dateKey,
+          u.log,
+          u.alreadyExists
+        ).catch((err) => setAsyncError(err as Error));
+      }
     }
   };
 
